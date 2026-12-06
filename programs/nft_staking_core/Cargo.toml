@@ -1,0 +1,31 @@
+[package]
+name = "nft-staking-core"
+version = "0.1.0"
+edition = "2021"
+description = "Metaplex Core NFT staking with SPL rewards and UTC transfer windows"
+
+[lib]
+name = "nft_staking_core"
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "=1.2.2", features = ["init-if-needed"] }
+anchor-spl = "=1.2.2"
+mpl-core = "=0.12.1"
+
+[dev-dependencies]
+litesvm = "=0.10.0"
+solana-keypair = "3.1"
+solana-signer = "3.0"
+solana-transaction = "3.0"
